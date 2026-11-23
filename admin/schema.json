@@ -1,0 +1,425 @@
+{
+ "slug": "vmbuve",
+ "api": "https://vasylian-admin.vasilyanaptyp.workers.dev",
+ "site": "../",
+ "title": "V & M Būve",
+ "ui": "lv",
+ "uiLangs": [
+  "lv"
+ ],
+ "accent": "#b4512a",
+ "sections": [
+  {
+   "id": "home",
+   "label": "Sākumlapa",
+   "fields": [
+    {
+     "key": "hero.eyebrow",
+     "type": "text",
+     "label": "Rinda virs virsraksta",
+     "max": 60
+    },
+    {
+     "key": "hero.title",
+     "type": "text",
+     "label": "Galvenais virsraksts (pirmā daļa)",
+     "max": 60
+    },
+    {
+     "key": "hero.sub",
+     "type": "text",
+     "label": "Galvenais virsraksts (otrā rinda)",
+     "max": 60
+    },
+    {
+     "key": "hero.lead",
+     "type": "textarea",
+     "label": "Ievada teksts zem virsraksta",
+     "max": 320,
+     "rows": 4
+    },
+    {
+     "key": "home.services.title",
+     "type": "text",
+     "label": "Pakalpojumu bloks: virsraksts",
+     "max": 60
+    },
+    {
+     "key": "home.services.lead",
+     "type": "textarea",
+     "label": "Pakalpojumu bloks: ievada teksts",
+     "max": 160,
+     "rows": 2
+    },
+    {
+     "key": "home.works.title",
+     "type": "text",
+     "label": "Darbu bloks: virsraksts",
+     "max": 70
+    },
+    {
+     "key": "home.why.title",
+     "type": "text",
+     "label": "Bloks „Kāpēc mēs”: virsraksts",
+     "max": 60
+    },
+    {
+     "key": "home.why.1.title",
+     "type": "text",
+     "label": "Kāpēc mēs, 1. punkts: virsraksts",
+     "max": 60
+    },
+    {
+     "key": "home.why.1.text",
+     "type": "textarea",
+     "label": "Kāpēc mēs, 1. punkts: teksts",
+     "max": 240,
+     "rows": 3
+    },
+    {
+     "key": "home.why.2.title",
+     "type": "text",
+     "label": "Kāpēc mēs, 2. punkts: virsraksts",
+     "max": 60
+    },
+    {
+     "key": "home.why.2.text",
+     "type": "textarea",
+     "label": "Kāpēc mēs, 2. punkts: teksts",
+     "max": 200,
+     "rows": 3
+    },
+    {
+     "key": "home.why.3.title",
+     "type": "text",
+     "label": "Kāpēc mēs, 3. punkts: virsraksts",
+     "max": 80
+    },
+    {
+     "key": "home.why.3.text",
+     "type": "textarea",
+     "label": "Kāpēc mēs, 3. punkts: teksts",
+     "max": 240,
+     "rows": 3
+    },
+    {
+     "key": "home.contact.title",
+     "type": "text",
+     "label": "Kontaktu bloks: virsraksts",
+     "max": 60
+    },
+    {
+     "key": "home.contact.lead",
+     "type": "textarea",
+     "label": "Kontaktu bloks: teksts",
+     "max": 160,
+     "rows": 2
+    }
+   ]
+  },
+  {
+   "id": "services",
+   "label": "Pakalpojumi",
+   "fields": [
+    {
+     "key": "pak.title",
+     "type": "text",
+     "label": "Lapas virsraksts",
+     "max": 60
+    },
+    {
+     "key": "pak.lead",
+     "type": "textarea",
+     "label": "Lapas ievada teksts",
+     "max": 300,
+     "rows": 4
+    },
+    {
+     "key": "svc.1.title",
+     "type": "text",
+     "label": "1. pakalpojums: nosaukums",
+     "max": 60
+    },
+    {
+     "key": "svc.1.short",
+     "type": "textarea",
+     "label": "1. pakalpojums: īss apraksts (sākumlapā)",
+     "max": 160,
+     "rows": 2
+    },
+    {
+     "key": "svc.1.text",
+     "type": "textarea",
+     "label": "1. pakalpojums: apraksts (lapā „Pakalpojumi”)",
+     "max": 180,
+     "rows": 3
+    },
+    {
+     "key": "svc.2.title",
+     "type": "text",
+     "label": "2. pakalpojums: nosaukums",
+     "max": 60
+    },
+    {
+     "key": "svc.2.short",
+     "type": "textarea",
+     "label": "2. pakalpojums: īss apraksts (sākumlapā)",
+     "max": 160,
+     "rows": 2
+    },
+    {
+     "key": "svc.2.text",
+     "type": "textarea",
+     "label": "2. pakalpojums: apraksts (lapā „Pakalpojumi”)",
+     "max": 160,
+     "rows": 3
+    },
+    {
+     "key": "svc.3.title",
+     "type": "text",
+     "label": "3. pakalpojums: nosaukums",
+     "max": 60
+    },
+    {
+     "key": "svc.3.short",
+     "type": "textarea",
+     "label": "3. pakalpojums: īss apraksts (sākumlapā)",
+     "max": 160,
+     "rows": 2
+    },
+    {
+     "key": "svc.3.text",
+     "type": "textarea",
+     "label": "3. pakalpojums: apraksts (lapā „Pakalpojumi”)",
+     "max": 160,
+     "rows": 3
+    },
+    {
+     "key": "svc.4.title",
+     "type": "text",
+     "label": "4. pakalpojums: nosaukums",
+     "max": 60
+    },
+    {
+     "key": "svc.4.short",
+     "type": "textarea",
+     "label": "4. pakalpojums: īss apraksts (sākumlapā)",
+     "max": 160,
+     "rows": 2
+    },
+    {
+     "key": "svc.4.text",
+     "type": "textarea",
+     "label": "4. pakalpojums: apraksts (lapā „Pakalpojumi”)",
+     "max": 160,
+     "rows": 3
+    },
+    {
+     "key": "svc.5.title",
+     "type": "text",
+     "label": "5. pakalpojums: nosaukums",
+     "max": 60
+    },
+    {
+     "key": "svc.5.short",
+     "type": "textarea",
+     "label": "5. pakalpojums: īss apraksts (sākumlapā)",
+     "max": 160,
+     "rows": 2
+    },
+    {
+     "key": "svc.5.text",
+     "type": "textarea",
+     "label": "5. pakalpojums: apraksts (lapā „Pakalpojumi”)",
+     "max": 160,
+     "rows": 3
+    },
+    {
+     "key": "svc.6.title",
+     "type": "text",
+     "label": "6. pakalpojums: nosaukums",
+     "max": 60
+    },
+    {
+     "key": "svc.6.short",
+     "type": "textarea",
+     "label": "6. pakalpojums: īss apraksts (sākumlapā)",
+     "max": 160,
+     "rows": 2
+    },
+    {
+     "key": "svc.6.text",
+     "type": "textarea",
+     "label": "6. pakalpojums: apraksts (lapā „Pakalpojumi”)",
+     "max": 160,
+     "rows": 3
+    }
+   ]
+  },
+  {
+   "id": "works",
+   "label": "Mūsu darbi",
+   "fields": [
+    {
+     "key": "darbi.title",
+     "type": "text",
+     "label": "Lapas virsraksts",
+     "max": 70
+    },
+    {
+     "key": "darbi.lead",
+     "type": "textarea",
+     "label": "Lapas ievada teksts",
+     "max": 200,
+     "rows": 3
+    },
+    {
+     "key": "works",
+     "type": "list",
+     "max": 60,
+     "label": "Foto galerija (lapa „Mūsu darbi”)",
+     "help": "Jauns foto tiek pievienots saraksta beigās un tāpat parādās vietnē beigās; ar bultiņu „Uz augšu” to var pārvietot uz sākumu. Ja vairākiem foto ir vienāda kategorija, vietnē parādās filtri.",
+     "fields": [
+      {
+       "key": "title",
+       "type": "text",
+       "max": 90,
+       "label": "Nosaukums"
+      },
+      {
+       "key": "category",
+       "type": "text",
+       "max": 40,
+       "label": "Kategorija",
+       "help": "Piemēram: Privātmājas vai Komerciālie objekti."
+      },
+      {
+       "key": "photo",
+       "type": "image",
+       "label": "Foto",
+       "help": "Jebkurš foto no telefona vai datora; tas tiks automātiski samazināts."
+      }
+     ]
+    },
+    {
+     "key": "darbi.video",
+     "type": "text",
+     "label": "Teksts zem video",
+     "max": 60
+    }
+   ]
+  },
+  {
+   "id": "about",
+   "label": "Par mums",
+   "fields": [
+    {
+     "key": "about.lead",
+     "type": "textarea",
+     "label": "Lapas ievada teksts",
+     "max": 320,
+     "rows": 4
+    },
+    {
+     "key": "about.how.title",
+     "type": "text",
+     "label": "Bloks „Kā strādājam”: virsraksts",
+     "max": 60
+    },
+    {
+     "key": "about.how.1.title",
+     "type": "text",
+     "label": "Kā strādājam, 1. punkts: virsraksts",
+     "max": 60
+    },
+    {
+     "key": "about.how.1.text",
+     "type": "textarea",
+     "label": "Kā strādājam, 1. punkts: teksts",
+     "max": 220,
+     "rows": 3
+    },
+    {
+     "key": "about.how.2.title",
+     "type": "text",
+     "label": "Kā strādājam, 2. punkts: virsraksts",
+     "max": 60
+    },
+    {
+     "key": "about.how.2.text",
+     "type": "textarea",
+     "label": "Kā strādājam, 2. punkts: teksts",
+     "max": 160,
+     "rows": 3
+    },
+    {
+     "key": "about.how.3.title",
+     "type": "text",
+     "label": "Kā strādājam, 3. punkts: virsraksts",
+     "max": 60
+    },
+    {
+     "key": "about.how.3.text",
+     "type": "textarea",
+     "label": "Kā strādājam, 3. punkts: teksts",
+     "max": 160,
+     "rows": 3
+    },
+    {
+     "key": "about.scope",
+     "type": "textarea",
+     "label": "Darbības joma",
+     "max": 320,
+     "rows": 4
+    },
+    {
+     "key": "about.area",
+     "type": "textarea",
+     "label": "Darbības teritorija",
+     "max": 160,
+     "rows": 2
+    }
+   ]
+  },
+  {
+   "id": "contact",
+   "label": "Kontakti",
+   "fields": [
+    {
+     "key": "contact.phone",
+     "type": "text",
+     "label": "Tālrunis",
+     "max": 60,
+     "help": "Visās lapās un pogās mainīsies automātiski. Rakstiet tā: +371 29 123 456"
+    },
+    {
+     "key": "contact.email",
+     "type": "text",
+     "label": "E-pasts",
+     "max": 60,
+     "help": "Visās lapās un saitēs mainīsies automātiski."
+    },
+    {
+     "key": "contact.address",
+     "type": "text",
+     "label": "Adrese",
+     "max": 60
+    },
+    {
+     "key": "kontakti.lead",
+     "type": "textarea",
+     "label": "Lapas ievada teksts",
+     "max": 160,
+     "rows": 2
+    },
+    {
+     "key": "kontakti.intro",
+     "type": "textarea",
+     "label": "Pieteikuma formas ievads",
+     "max": 160,
+     "rows": 2
+    }
+   ]
+  }
+ ]
+}

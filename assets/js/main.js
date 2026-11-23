@@ -6,6 +6,7 @@
   var UPLOADS_URL = 'uploads.json'; // photos added on pievienot.html, shown first in the gallery
   var IMG_DIR = 'assets/img/darbi/';
   var EMAIL = 'vmbuve@vmbuve.lv';
+  var PHONE = '+371 29 480 874';
 
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
@@ -58,7 +59,11 @@
   // A name with an extension (e.g. "foto.jpg") is used as is.
   // Uploaded photos carry their own path in "src" (one size, max 1600 px).
   function imageSrc(item, size) {
-    if (item.src) return item.src;
+    if (item.src) {
+      // a built-in photo kept in the editor as "-1600.webp": the tile uses its 960 px version
+      if (size === 960 && /^assets\/img\/darbi\/[a-z0-9-]+-1600\.webp$/.test(item.src)) return item.src.replace('-1600.webp', '-960.webp');
+      return item.src;
+    }
     var image = item.image;
     if (/\.[a-z0-9]{3,4}$/i.test(image)) return IMG_DIR + image;
     return IMG_DIR + image + '-' + size + '.webp';
@@ -142,12 +147,48 @@
     gallery.appendChild(frag);
   }
 
+  // ---------- editor (admin) content: the gallery list "works" replaces darbi.json + uploads.json ----------
+
+  var cmsItems = null;
+  var itemsReady = false;
+  var filtersWired = false;
+  var apiBase = (function () {
+    var tag = document.querySelector('script[data-cms-api]');
+    return tag ? (tag.getAttribute('data-cms-api') || '').replace(/\/+$/, '') : '';
+  })();
+
+  function cmsGallery(list) {
+    return list.map(function (w) {
+      var photo = w && typeof w.photo === 'string' ? w.photo : '';
+      var src = '';
+      if (/^\/i\/[a-z0-9-]+\/[A-Za-z0-9_-]{16,64}$/.test(photo) && apiBase) src = apiBase + photo;
+      else if (/^assets\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_.-]+\.(?:webp|jpe?g|png|avif)$/.test(photo)) src = photo;
+      return {
+        src: src,
+        title: w && typeof w.title === 'string' ? w.title.trim() : '',
+        category: w && typeof w.category === 'string' ? w.category.trim() : ''
+      };
+    }).filter(function (it) { return it.src; });
+  }
+
+  function itemsKey(list) {
+    return list.map(function (it) { return imageSrc(it, 1600) + '|' + it.title + '|' + (it.category || ''); }).join('\n');
+  }
+
+  function applyCmsGallery() {
+    if (!gallery || !itemsReady || !cmsItems || !cmsItems.length) return;
+    if (itemsKey(items) === itemsKey(cmsItems)) return;   // untouched: the page stays exactly as it is
+    items = cmsItems;
+    renderGallery();
+    renderFilters();
+  }
+
   function renderFilters() {
     var cats = [];
     items.forEach(function (item) {
       if (item.category && cats.indexOf(item.category) === -1) cats.push(item.category);
     });
-    if (cats.length < 2) { filters.hidden = true; return; }
+    if (cats.length < 2) { filters.hidden = true; filters.textContent = ''; return; }
 
     function chip(label, value, count) {
       var b = el('button', 'chip');
@@ -167,6 +208,8 @@
     });
     filters.hidden = false;
 
+    if (filtersWired) return;
+    filtersWired = true;
     filters.addEventListener('click', function (e) {
       var b = e.target.closest('.chip');
       if (!b) return;
@@ -231,6 +274,8 @@
         items = uploadedItems(both[1]).concat((Array.isArray(data) ? data : []).filter(function (d) {
           return d && typeof d.title === 'string' && typeof d.image === 'string' && d.image;
         }));
+        if (gallery && cmsItems && cmsItems.length) items = cmsItems;
+        itemsReady = true;
         if (gallery) { renderGallery(); renderFilters(); }
         wireServicePhotos();
       })
@@ -241,6 +286,29 @@
         }
       });
   }
+
+  /* ---------- saved content from the editor (cms.js sends "cms:applied") ---------- */
+
+  document.addEventListener('cms:applied', function (e) {
+    var d = e && e.detail && e.detail.data;
+    if (!d || typeof d !== 'object') return;
+
+    if (gallery && Array.isArray(d.works)) {
+      cmsItems = cmsGallery(d.works);
+      applyCmsGallery();
+    }
+
+    var mail = d['contact.email'];
+    if (typeof mail === 'string' && /^[^\s@<>"]+@[^\s@<>"]+\.[a-z]{2,}$/i.test(mail)) EMAIL = mail;
+
+    var phone = d['contact.phone'];
+    if (typeof phone === 'string' && phone.replace(/\D/g, '').length >= 5) {
+      PHONE = phone;
+      var short = phone.replace(/^\s*\+?371[\s-]*/, '');
+      $$('[data-phone-short]').forEach(function (n) { if (n.textContent !== short) n.textContent = short; });
+      $$('.header-call').forEach(function (a) { a.setAttribute('aria-label', 'Zvanīt: ' + phone); });
+    }
+  });
 
   /* ---------- lightbox ---------- */
 
@@ -452,7 +520,7 @@
 
       if (status) {
         status.textContent = 'Paldies! Jūsu e-pasta programmā ir sagatavota vēstule, atliek to nosūtīt. ' +
-          'Ja programma neatvērās, rakstiet uz ' + EMAIL + ' vai zvaniet +371 29 480 874.';
+          'Ja programma neatvērās, rakstiet uz ' + EMAIL + ' vai zvaniet ' + PHONE + '.';
         status.hidden = false;
       }
     });

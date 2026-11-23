@@ -56,6 +56,7 @@
   </script>
 
   <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/cms.js" data-cms-api="https://vasylian-admin.vasilyanaptyp.workers.dev" data-cms-site="vmbuve" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#saturs">Pāriet uz saturu</a>
@@ -87,18 +88,18 @@
           <li><a href="kontakti.html" aria-current="page">Kontakti</a></li>
         </ul>
         <div class="nav-contacts">
-          <a class="btn btn-primary btn-tel" href="tel:+37129480874">
-            <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Zvanīt +371 29 480 874
+          <a class="btn btn-primary btn-tel" href="tel:+37129480874" data-cms-tel="contact.phone">
+            <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span>Zvanīt <span data-cms="contact.phone">+371 29 480 874</span></span>
           </a>
-          <a class="btn btn-ghost" href="mailto:vmbuve@vmbuve.lv">
-            <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>vmbuve@vmbuve.lv
+          <a class="btn btn-ghost" href="mailto:vmbuve@vmbuve.lv" data-cms-mail="contact.email">
+            <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><span data-cms="contact.email">vmbuve@vmbuve.lv</span>
           </a>
         </div>
       </nav>
 
-      <a class="header-call" href="tel:+37129480874" aria-label="Zvanīt: +371 29 480 874">
+      <a class="header-call" href="tel:+37129480874" data-cms-tel="contact.phone" aria-label="Zvanīt: +371 29 480 874">
         <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>
-        <span class="header-call-text">29 480 874</span>
+        <span class="header-call-text" data-phone-short>29 480 874</span>
       </a>
 
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav">
@@ -114,7 +115,7 @@
       <div class="container">
         <p class="eyebrow">Kontakti</p>
         <h1>Pastāstiet par savu objektu</h1>
-        <p class="page-hero-lead">Zvaniet vai rakstiet. Pārrunāsim, kas jādara, un vienosimies par tālāko.</p>
+        <p class="page-hero-lead" data-cms="kontakti.lead">Zvaniet vai rakstiet. Pārrunāsim, kas jādara, un vienosimies par tālāko.</p>
       </div>
     </section>
 
@@ -123,21 +124,21 @@
         <div class="contact-info">
           <ul class="contact-list">
             <li>
-              <a class="contact-row" href="tel:+37129480874">
+              <a class="contact-row" href="tel:+37129480874" data-cms-tel="contact.phone">
                 <span class="contact-ico"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></span>
-                <span><span class="contact-label">Tālrunis · Mareks</span><span class="contact-value">+371 29 480 874</span></span>
+                <span><span class="contact-label">Tālrunis · Mareks</span><span class="contact-value" data-cms="contact.phone">+371 29 480 874</span></span>
               </a>
             </li>
             <li>
-              <a class="contact-row" href="mailto:vmbuve@vmbuve.lv">
+              <a class="contact-row" href="mailto:vmbuve@vmbuve.lv" data-cms-mail="contact.email">
                 <span class="contact-ico"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span>
-                <span><span class="contact-label">E-pasts</span><span class="contact-value">vmbuve@vmbuve.lv</span></span>
+                <span><span class="contact-label">E-pasts</span><span class="contact-value" data-cms="contact.email">vmbuve@vmbuve.lv</span></span>
               </a>
             </li>
             <li>
               <div class="contact-row">
                 <span class="contact-ico"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span>
-                <span><span class="contact-label">Atrašanās vieta</span><span class="contact-value">Meža iela 23C, Salacgrīva</span></span>
+                <span><span class="contact-label">Atrašanās vieta</span><span class="contact-value" data-cms="contact.address">Meža iela 23C, Salacgrīva</span></span>
               </div>
             </li>
           </ul>
@@ -151,7 +152,7 @@
 
         <form class="enquiry" id="pieteikums" action="mailto:vmbuve@vmbuve.lv" method="post" enctype="text/plain" aria-labelledby="pieteikums-title">
           <h3 id="pieteikums-title">Pieteikums</h3>
-          <p class="enquiry-intro">Īsi aprakstiet darbus, un mēs ar jums sazināsimies.</p>
+          <p class="enquiry-intro" data-cms="kontakti.intro">Īsi aprakstiet darbus, un mēs ar jums sazināsimies.</p>
 
           <div class="field-row">
             <div class="field">
@@ -189,7 +190,7 @@
           <button class="btn btn-dark enquiry-submit" type="submit">
             Nosūtīt pieteikumu <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
           </button>
-          <p class="form-note">Poga atvērs jūsu e-pasta programmu ar sagatavotu vēstuli uz vmbuve@vmbuve.lv. Ja ērtāk, zvaniet: <a href="tel:+37129480874">29 480 874</a>.</p>
+          <p class="form-note">Poga atvērs jūsu e-pasta programmu ar sagatavotu vēstuli uz <span data-cms="contact.email">vmbuve@vmbuve.lv</span>. Ja ērtāk, zvaniet: <a href="tel:+37129480874" data-cms-tel="contact.phone" data-phone-short>29 480 874</a>.</p>
           <p class="form-status" id="form-status" role="status" hidden></p>
         </form>
       </div>
@@ -219,9 +220,9 @@
       <div>
         <p class="footer-title">Kontakti</p>
         <ul class="footer-links">
-          <li><a href="tel:+37129480874">+371 29 480 874</a></li>
-          <li><a href="mailto:vmbuve@vmbuve.lv">vmbuve@vmbuve.lv</a></li>
-          <li>Meža iela 23C, Salacgrīva</li>
+          <li><a href="tel:+37129480874" data-cms-tel="contact.phone" data-cms="contact.phone">+371 29 480 874</a></li>
+          <li><a href="mailto:vmbuve@vmbuve.lv" data-cms-mail="contact.email" data-cms="contact.email">vmbuve@vmbuve.lv</a></li>
+          <li data-cms="contact.address">Meža iela 23C, Salacgrīva</li>
         </ul>
       </div>
     </div>
@@ -232,7 +233,7 @@
   </footer>
 
   <div class="callbar" id="callbar">
-    <a class="btn btn-primary btn-tel" href="tel:+37129480874">
+    <a class="btn btn-primary btn-tel" href="tel:+37129480874" data-cms-tel="contact.phone">
       <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Zvanīt
     </a>
     <a class="btn btn-ghost" href="#pieteikums">
