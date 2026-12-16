@@ -459,6 +459,7 @@
   if (form) {
     form.noValidate = true;
     var status = $('#form-status');
+    var formStart = Date.now();
 
     var rules = {
       vards: function (v) { return v ? '' : 'Lūdzu, ierakstiet savu vārdu.'; },
@@ -512,17 +513,82 @@
       lines.push('', get('apraksts'));
 
       var subject = 'Pieteikums no mājaslapas' + (type ? ': ' + type : '');
-      var href = 'mailto:' + EMAIL +
-        '?subject=' + encodeURIComponent(subject) +
-        '&body=' + encodeURIComponent(lines.join('\r\n'));
+      var mailtoHref = function () {
+        return 'mailto:' + EMAIL +
+          '?subject=' + encodeURIComponent(subject) +
+          '&body=' + encodeURIComponent(lines.join('\r\n'));
+      };
 
-      window.location.href = href;
+      var RELAY = form.getAttribute('data-relay') || '';
+      var submitBtn = form.querySelector('.enquiry-submit');
 
-      if (status) {
-        status.textContent = 'Paldies! Jūsu e-pasta programmā ir sagatavota vēstule, atliek to nosūtīt. ' +
-          'Ja programma neatvērās, rakstiet uz ' + EMAIL + ' vai zvaniet ' + PHONE + '.';
-        status.hidden = false;
+      /* no relay or no fetch: the old behaviour, the visitor's mail program */
+      if (!RELAY || !window.fetch || !window.Promise) {
+        window.location.href = mailtoHref();
+        if (status) {
+          status.classList.remove('is-error');
+          status.textContent = 'Paldies! Jūsu e-pasta programmā ir sagatavota vēstule, atliek to nosūtīt. ' +
+            'Ja programma neatvērās, rakstiet uz ' + EMAIL + ' vai zvaniet ' + PHONE + '.';
+          status.hidden = false;
+        }
+        return;
       }
+
+      var setBusy = function (on) {
+        if (!submitBtn) return;
+        submitBtn.disabled = on;
+        submitBtn.setAttribute('aria-busy', on ? 'true' : 'false');
+        var label = submitBtn.firstChild;
+        if (on) { submitBtn.setAttribute('data-old', label.nodeValue); label.nodeValue = 'Sūtām… '; }
+        else if (submitBtn.getAttribute('data-old')) { label.nodeValue = submitBtn.getAttribute('data-old'); }
+      };
+      var showFail = function () {
+        setBusy(false);
+        if (!status) return;
+        status.classList.add('is-error');
+        status.textContent = '';
+        status.appendChild(document.createTextNode('Neizdevās nosūtīt pieteikumu. Mēģiniet vēlreiz, '));
+        var a = document.createElement('a');
+        a.href = mailtoHref();
+        a.textContent = 'atveriet vēstuli e-pasta programmā';
+        status.appendChild(a);
+        status.appendChild(document.createTextNode(' vai zvaniet ' + PHONE + '.'));
+        status.hidden = false;
+      };
+
+      if (submitBtn && submitBtn.disabled) return;
+      setBusy(true);
+      if (status) status.hidden = true;
+      var hp = form.elements.hp;
+      var payload = {
+        site: form.getAttribute('data-site') || '',
+        name: get('vards'),
+        contact: get('kontakts'),
+        svc: '',
+        place: get('vieta'),
+        msg: (type ? 'Objekta veids: ' + type + '\n\n' : '') + get('apraksts'),
+        hp: hp ? hp.value : '',
+        t: Date.now() - formStart,
+        photos: []
+      };
+      var ctrl = window.AbortController ? new AbortController() : null;
+      var tm = setTimeout(function () { if (ctrl) ctrl.abort(); }, 30000);
+      fetch(RELAY, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload), signal: ctrl ? ctrl.signal : undefined })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          clearTimeout(tm);
+          if (j && j.ok) {
+            setBusy(false);
+            form.reset();
+            formStart = Date.now();
+            Object.keys(rules).forEach(function (name) { form.elements[name].setAttribute('aria-invalid', 'false'); });
+            if (status) {
+              status.classList.remove('is-error');
+              status.textContent = 'Paldies! Pieteikums nosūtīts, mēs ar jums sazināsimies tuvākajā laikā.';
+              status.hidden = false;
+            }
+          } else showFail();
+        }, function () { clearTimeout(tm); showFail(); });
     });
   }
 })();

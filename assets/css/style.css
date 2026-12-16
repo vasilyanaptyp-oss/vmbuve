@@ -1043,6 +1043,8 @@ a.contact-row:hover strong { color: var(--accent-ink); }
   line-height: 1.5;
 }
 .form-status[hidden] { display: none; }
+.form-status.is-error { border-left-color: #b3261e; }
+.form-status a { text-decoration: underline; }
 
 @media (min-width: 640px) {
   .field-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1rem; }

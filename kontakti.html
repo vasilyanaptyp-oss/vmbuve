@@ -154,7 +154,8 @@
           </div>
         </div>
 
-        <form class="enquiry" id="pieteikums" action="mailto:vmbuve@vmbuve.lv" method="post" enctype="text/plain" aria-labelledby="pieteikums-title">
+        <form class="enquiry" id="pieteikums" action="mailto:vmbuve@vmbuve.lv" method="post" enctype="text/plain" aria-labelledby="pieteikums-title"
+          data-relay="https://script.google.com/macros/s/AKfycbwcY6-GgIFX2lbjpQvgX5Fs8PZ3GHT4-9XUb1tYY4MAGFc3NYpt6kCY-9JbmGmPmz4U/exec" data-site="vmbuve">
           <h3 id="pieteikums-title">Pieteikums</h3>
           <p class="enquiry-intro" data-cms="kontakti.intro">Īsi aprakstiet darbus, un mēs ar jums sazināsimies.</p>
 
@@ -191,10 +192,12 @@
             <p class="field-error" id="f-apraksts-err" aria-live="polite"></p>
           </div>
 
+          <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="f-hp">Mājaslapa</label><input id="f-hp" name="hp" type="text" tabindex="-1" autocomplete="off"></div>
+
           <button class="btn btn-dark enquiry-submit" type="submit">
             Nosūtīt pieteikumu <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
           </button>
-          <p class="form-note">Poga atvērs jūsu e-pasta programmu ar sagatavotu vēstuli uz <span data-cms="contact.email">vmbuve@vmbuve.lv</span>. Ja ērtāk, zvaniet: <a href="tel:+37129480874" data-cms-tel="contact.phone" data-phone-short>29 480 874</a>.</p>
+          <p class="form-note">Pieteikums nonāks tieši pie mums. Ja ērtāk, zvaniet: <a href="tel:+37129480874" data-cms-tel="contact.phone" data-phone-short>29 480 874</a>.</p>
           <p class="form-status" id="form-status" role="status" hidden></p>
         </form>
       </div>
